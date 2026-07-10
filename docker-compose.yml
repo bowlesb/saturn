@@ -1,0 +1,15 @@
+services:
+  saturn:
+    build: .
+    image: saturn:latest
+    container_name: saturn
+    restart: unless-stopped
+    ports:
+      # HOST:CONTAINER — change the left number to run Saturn on another port.
+      - "${SATURN_PORT:-8080}:8080"
+    volumes:
+      # Persistent state lives in ~/.saturn on the host, mounted at /data.
+      - "${HOME}/.saturn:/data"
+    environment:
+      - PORT=8080
+      - SATURN_DATA_DIR=/data
